@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hotel Booking Form</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="container mt-5">
+    <h2 class="text-center mb-4">Hotel Booking Form</h2>
+
+    <form action="hotelBooking" method="post">
+
+        <div class="mb-3">
+            <label class="form-label">Guest Name</label>
+            <input type="text" class="form-control" name="guestName">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-control" name="email">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Mobile Number</label>
+            <input type="tel" class="form-control" name="mobile">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Alternate Mobile</label>
+            <input type="tel" class="form-control" name="alternateMobile">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Check-in Date</label>
+            <input type="date" class="form-control" name="checkInDate">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Check-out Date</label>
+            <input type="date" class="form-control" name="checkOutDate">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Number of Guests</label>
+            <input type="number" class="form-control" name="numberOfGuests">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Number of Rooms</label>
+            <input type="number" class="form-control" name="numberOfRooms">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Room Type</label>
+            <select class="form-select" name="roomType">
+                <option value="">Select Room Type</option>
+                <option value="Single">Single</option>
+                <option value="Double">Double</option>
+                <option value="Deluxe">Deluxe</option>
+                <option value="Suite">Suite</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Hotel Name</label>
+            <input type="text" class="form-control" name="hotelName">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">City</label>
+            <input type="text" class="form-control" name="city">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Address</label>
+            <textarea class="form-control" name="address"></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Payment Method</label>
+            <select class="form-select" name="paymentMethod">
+                <option value="">Select Payment Method</option>
+                <option value="Cash">Cash</option>
+                <option value="UPI">UPI</option>
+                <option value="Card">Card</option>
+                <option value="Net Banking">Net Banking</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Special Requirements</label>
+            <textarea class="form-control" name="specialRequirements"
+                      placeholder="Mention any special requirements"></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Identity Proof</label>
+            <select class="form-select" name="identityProof">
+                <option value="">Select Identity Proof</option>
+                <option value="Aadhaar Card">Aadhaar Card</option>
+                <option value="Passport">Passport</option>
+                <option value="Driving License">Driving License</option>
+                <option value="Voter ID">Voter ID</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Comments</label>
+            <textarea class="form-control" name="comments"
+                      placeholder="Please share any additional information about your booking."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Book Now</button>
+        <button type="reset" class="btn btn-secondary">Reset</button>
+
+    </form>
+</div>
+
+</body>
+</html>
