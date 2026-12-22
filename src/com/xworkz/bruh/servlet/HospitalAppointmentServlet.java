@@ -8,9 +8,11 @@ import javax.servlet.GenericServlet;
 import javax.servlet.ServletException;
 import javax.servlet.ServletRequest;
 import javax.servlet.ServletResponse;
+import javax.servlet.annotation.MultipartConfig;
 import javax.servlet.annotation.WebServlet;
 
 @WebServlet("/hospitalAppointment")
+@MultipartConfig
 public class HospitalAppointmentServlet extends GenericServlet {
 
     @Override

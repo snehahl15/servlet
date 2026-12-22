@@ -10,7 +10,7 @@
 <div class="container mt-5">
     <h2 class="text-center mb-4">Job Application Form</h2>
 
-    <form action="jobApplication" method="post">
+    <form action="jobApplication" method="post" enctype="multipart/form-data">
 
         <div class="mb-3">
             <label class="form-label">Full Name</label>
@@ -98,6 +98,15 @@
             <label class="form-label">Comments</label>
             <textarea class="form-control" name="comments"
                       placeholder="Please share any additional information about your application."></textarea>
+        </div>
+
+        <!-- Resume Upload -->
+        <div class="mb-3">
+            <label class="form-label">Upload Resume</label>
+            <input type="file"
+                   class="form-control"
+                   name="resume"
+                   accept=".jpeg,.jpg,.txt,.pdf,.docx">
         </div>
 
         <button type="submit" class="btn btn-primary">Submit</button>

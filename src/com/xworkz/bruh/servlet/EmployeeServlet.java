@@ -1,21 +1,28 @@
 
 package com.xworkz.bruh.servlet;
 
+import javax.servlet.ServletException;
+import javax.servlet.annotation.MultipartConfig;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.Part;
 import java.io.IOException;
 import java.io.PrintWriter;
 
-import javax.servlet.GenericServlet;
-import javax.servlet.ServletException;
-import javax.servlet.ServletRequest;
-import javax.servlet.ServletResponse;
-import javax.servlet.annotation.WebServlet;
-
 @WebServlet("/employee")
-public class EmployeeServlet extends GenericServlet {
+@MultipartConfig
+public class EmployeeServlet extends HttpServlet {
 
     @Override
-    public void service(ServletRequest request, ServletResponse response)
+    protected void doPost(HttpServletRequest request,
+                          HttpServletResponse response)
             throws ServletException, IOException {
+
+        response.setContentType("text/html");
+
+        PrintWriter writer = response.getWriter();
 
         String employeeName = request.getParameter("employeeName");
         String fatherName = request.getParameter("fatherName");
@@ -34,28 +41,36 @@ public class EmployeeServlet extends GenericServlet {
         String city = request.getParameter("city");
         String comments = request.getParameter("comments");
 
-        System.out.println("Employee Name: " + employeeName);
-        System.out.println("Father Name: " + fatherName);
-        System.out.println("Email: " + email);
-        System.out.println("Mobile: " + mobile);
-        System.out.println("Alternate Mobile: " + alternateMobile);
-        System.out.println("Date of Birth: " + dob);
-        System.out.println("Gender: " + gender);
-        System.out.println("Employee ID: " + employeeId);
-        System.out.println("Department: " + department);
-        System.out.println("Designation: " + designation);
-        System.out.println("Joining Date: " + joiningDate);
-        System.out.println("Salary: " + salary);
-        System.out.println("Experience: " + experience);
-        System.out.println("Address: " + address);
-        System.out.println("City: " + city);
-        System.out.println("Comments: " + comments);
+        Part filePart = request.getPart("employeeDocument");
 
-        response.setContentType("text/html");
+        String fileName = "No file uploaded";
 
-        PrintWriter writer = response.getWriter();
+        if (filePart != null && filePart.getSize() > 0) {
+            fileName = filePart.getSubmittedFileName();
+        }
+
         writer.println("<html><body>");
-        writer.println("<h2>Employee Registration Submitted Successfully!</h2>");
+
+        writer.println("<h2>Employee Registration Details</h2>");
+
+        writer.println("Employee Name: " + employeeName + "<br>");
+        writer.println("Father Name: " + fatherName + "<br>");
+        writer.println("Email: " + email + "<br>");
+        writer.println("Mobile: " + mobile + "<br>");
+        writer.println("Alternate Mobile: " + alternateMobile + "<br>");
+        writer.println("Date of Birth: " + dob + "<br>");
+        writer.println("Gender: " + gender + "<br>");
+        writer.println("Employee ID: " + employeeId + "<br>");
+        writer.println("Department: " + department + "<br>");
+        writer.println("Designation: " + designation + "<br>");
+        writer.println("Joining Date: " + joiningDate + "<br>");
+        writer.println("Salary: " + salary + "<br>");
+        writer.println("Experience: " + experience + "<br>");
+        writer.println("Address: " + address + "<br>");
+        writer.println("City: " + city + "<br>");
+        writer.println("Comments: " + comments + "<br>");
+        writer.println("Uploaded Document: " + fileName + "<br>");
+
         writer.println("</body></html>");
     }
 }

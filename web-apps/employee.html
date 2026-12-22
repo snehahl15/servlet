@@ -10,7 +10,7 @@
 <div class="container mt-5">
     <h2 class="text-center mb-4">Employee Registration Form</h2>
 
-    <form action="employee" method="post">
+    <form action="employee" method="post" enctype="multipart/form-data">
 
         <div class="mb-3">
             <label class="form-label">Employee Name</label>
@@ -93,6 +93,15 @@
             <label class="form-label">Comments</label>
             <textarea class="form-control" name="comments"
                       placeholder="Please share any additional information about your employment."></textarea>
+        </div>
+
+        <!-- File Upload -->
+        <div class="mb-3">
+            <label class="form-label">Upload Employee Document</label>
+            <input type="file"
+                   class="form-control"
+                   name="employeeDocument"
+                   accept=".jpeg,.jpg,.txt,.pdf,.docx">
         </div>
 
         <button type="submit" class="btn btn-primary">Submit</button>

@@ -10,7 +10,7 @@
 <div class="container mt-5">
     <h2 class="text-center mb-4">Hotel Booking Form</h2>
 
-    <form action="hotelBooking" method="post">
+    <form action="hotelBooking" method="post" enctype="multipart/form-data">
 
         <div class="mb-3">
             <label class="form-label">Guest Name</label>
@@ -110,6 +110,15 @@
             <label class="form-label">Comments</label>
             <textarea class="form-control" name="comments"
                       placeholder="Please share any additional information about your booking."></textarea>
+        </div>
+
+        <!-- ID Proof Upload -->
+        <div class="mb-3">
+            <label class="form-label">Upload ID Proof</label>
+            <input type="file"
+                   class="form-control"
+                   name="idProof"
+                   accept=".jpeg,.jpg,.txt,.pdf,.docx">
         </div>
 
         <button type="submit" class="btn btn-primary">Book Now</button>
