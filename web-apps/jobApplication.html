@@ -1,118 +1,197 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Job Application Form</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<div class="container mt-5">
+    <title>Job Application Form</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-5 mb-5">
+
     <h2 class="text-center mb-4">Job Application Form</h2>
 
-    <form action="jobApplication" method="post" enctype="multipart/form-data">
+    <div class="card shadow p-4">
 
-        <div class="mb-3">
-            <label class="form-label">Full Name</label>
-            <input type="text" class="form-control" name="fullName">
-        </div>
+        <form action="jobApplication" method="post"
+              enctype="multipart/form-data">
 
-        <div class="mb-3">
-            <label class="form-label">Email</label>
-            <input type="email" class="form-control" name="email">
-        </div>
+            <!-- Full Name -->
+            <div class="mb-3">
+                <label class="form-label">Full Name</label>
+                <input type="text" class="form-control"
+                       name="fullName"
+                       placeholder="Enter full name" required>
+            </div>
 
-        <div class="mb-3">
-            <label class="form-label">Mobile Number</label>
-            <input type="tel" class="form-control" name="mobile">
-        </div>
+            <!-- Email -->
+            <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-control"
+                       name="email"
+                       placeholder="Enter email">
+            </div>
 
-        <div class="mb-3">
-            <label class="form-label">Date of Birth</label>
-            <input type="date" class="form-control" name="dob">
-        </div>
+            <!-- Mobile -->
+            <div class="mb-3">
+                <label class="form-label">Mobile Number</label>
+                <input type="tel" class="form-control"
+                       name="mobile"
+                       placeholder="Enter mobile number">
+            </div>
 
-        <div class="mb-3">
-            <label class="form-label">Gender</label><br>
-            <input type="radio" name="gender" value="Male"> Male
-            <input type="radio" name="gender" value="Female"> Female
-            <input type="radio" name="gender" value="Other"> Other
-        </div>
+            <!-- DOB -->
+            <div class="mb-3">
+                <label class="form-label">Date of Birth</label>
+                <input type="date" class="form-control"
+                       name="dob">
+            </div>
 
-        <div class="mb-3">
-            <label class="form-label">Qualification</label>
-            <input type="text" class="form-control" name="qualification">
-        </div>
+            <!-- Gender -->
+            <div class="mb-3">
+                <label class="form-label">Gender</label><br>
 
-        <div class="mb-3">
-            <label class="form-label">College Name</label>
-            <input type="text" class="form-control" name="collegeName">
-        </div>
+                <div class="form-check form-check-inline">
+                    <input type="radio" class="form-check-input"
+                           name="gender" value="Male">
+                    <label class="form-check-label">Male</label>
+                </div>
 
-        <div class="mb-3">
-            <label class="form-label">Graduation Year</label>
-            <input type="number" class="form-control" name="graduationYear">
-        </div>
+                <div class="form-check form-check-inline">
+                    <input type="radio" class="form-check-input"
+                           name="gender" value="Female">
+                    <label class="form-check-label">Female</label>
+                </div>
 
-        <div class="mb-3">
-            <label class="form-label">Job Role</label>
-            <input type="text" class="form-control" name="jobRole">
-        </div>
+                <div class="form-check form-check-inline">
+                    <input type="radio" class="form-check-input"
+                           name="gender" value="Other">
+                    <label class="form-check-label">Other</label>
+                </div>
+            </div>
 
-        <div class="mb-3">
-            <label class="form-label">Experience</label>
-            <input type="text" class="form-control" name="experience">
-        </div>
+            <!-- Qualification -->
+            <div class="mb-3">
+                <label class="form-label">Qualification</label>
+                <input type="text" class="form-control"
+                       name="qualification"
+                       placeholder="Enter qualification">
+            </div>
 
-        <div class="mb-3">
-            <label class="form-label">Skills</label>
-            <input type="text" class="form-control" name="skills">
-        </div>
+            <!-- College Name -->
+            <div class="mb-3">
+                <label class="form-label">College Name</label>
+                <input type="text" class="form-control"
+                       name="collegeName"
+                       placeholder="Enter college name">
+            </div>
 
-        <div class="mb-3">
-            <label class="form-label">Expected Salary</label>
-            <input type="number" class="form-control" name="expectedSalary">
-        </div>
+            <!-- Graduation Year -->
+            <div class="mb-3">
+                <label class="form-label">Graduation Year</label>
+                <input type="number" class="form-control"
+                       name="graduationYear"
+                       placeholder="Enter graduation year">
+            </div>
 
-        <div class="mb-3">
-            <label class="form-label">Current Location</label>
-            <input type="text" class="form-control" name="location">
-        </div>
+            <!-- Job Role -->
+            <div class="mb-3">
+                <label class="form-label">Job Role</label>
+                <input type="text" class="form-control"
+                       name="jobRole"
+                       placeholder="Enter job role">
+            </div>
 
-        <div class="mb-3">
-            <label class="form-label">Resume Link</label>
-            <input type="url" class="form-control" name="resumeLink">
-        </div>
+            <!-- Experience -->
+            <div class="mb-3">
+                <label class="form-label">Experience</label>
+                <input type="text" class="form-control"
+                       name="experience"
+                       placeholder="Enter experience">
+            </div>
 
-        <div class="mb-3">
-            <label class="form-label">Availability</label>
-            <select class="form-select" name="availability">
-                <option value="">Select Availability</option>
-                <option value="Immediate">Immediate</option>
-                <option value="15 Days">15 Days</option>
-                <option value="30 Days">30 Days</option>
-            </select>
-        </div>
+            <!-- Skills -->
+            <div class="mb-3">
+                <label class="form-label">Skills</label>
+                <input type="text" class="form-control"
+                       name="skills"
+                       placeholder="Enter your skills">
+            </div>
 
-        <div class="mb-3">
-            <label class="form-label">Comments</label>
-            <textarea class="form-control" name="comments"
-                      placeholder="Please share any additional information about your application."></textarea>
-        </div>
+            <!-- Expected Salary -->
+            <div class="mb-3">
+                <label class="form-label">Expected Salary</label>
+                <input type="number" class="form-control"
+                       name="expectedSalary"
+                       placeholder="Enter expected salary">
+            </div>
 
-        <!-- Resume Upload -->
-        <div class="mb-3">
-            <label class="form-label">Upload Resume</label>
-            <input type="file"
-                   class="form-control"
-                   name="resume"
-                   accept=".jpeg,.jpg,.txt,.pdf,.docx">
-        </div>
+            <!-- Location -->
+            <div class="mb-3">
+                <label class="form-label">Current Location</label>
+                <input type="text" class="form-control"
+                       name="location"
+                       placeholder="Enter current location">
+            </div>
 
-        <button type="submit" class="btn btn-primary">Submit</button>
-        <button type="reset" class="btn btn-secondary">Reset</button>
+            <!-- Resume Link -->
+            <div class="mb-3">
+                <label class="form-label">Resume Link</label>
+                <input type="url" class="form-control"
+                       name="resumeLink"
+                       placeholder="Enter resume URL">
+            </div>
 
-    </form>
+            <!-- Availability -->
+            <div class="mb-3">
+                <label class="form-label">Availability</label>
+
+                <select class="form-select" name="availability">
+                    <option value="">Select Availability</option>
+                    <option value="Immediate">Immediate</option>
+                    <option value="15 Days">15 Days</option>
+                    <option value="30 Days">30 Days</option>
+                </select>
+            </div>
+
+            <!-- Comments -->
+            <div class="mb-3">
+                <label class="form-label">Comments</label>
+                <textarea class="form-control"
+                          name="comments"
+                          placeholder="Please share any additional information about your application."></textarea>
+            </div>
+
+            <!-- Resume Upload -->
+            <div class="mb-3">
+                <label class="form-label">Upload Resume</label>
+                <input type="file"
+                       class="form-control"
+                       name="resume"
+                       accept=".jpeg,.jpg,.txt,.pdf,.docx">
+            </div>
+
+            <!-- Buttons -->
+            <div class="text-center">
+                <button type="submit" class="btn btn-primary">
+                    Submit
+                </button>
+
+                <button type="reset" class="btn btn-secondary">
+                    Reset
+                </button>
+            </div>
+
+        </form>
+
+    </div>
 </div>
 
 </body>

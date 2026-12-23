@@ -1,70 +1,207 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>HTML Forms Navigation</title>
+    <title>Forms Management Dashboard</title>
 
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
           rel="stylesheet">
+
+    <style>
+
+        body {
+            background-color: #f4f6f9;
+        }
+
+        /* Left Sidebar */
+        .sidebar {
+            background-color: #212529;
+            min-height: 85vh;
+            padding: 20px 12px;
+        }
+
+        .sidebar h5 {
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #ced4da;
+            text-decoration: none;
+            padding: 12px 15px;
+            margin-bottom: 6px;
+            border-radius: 6px;
+        }
+
+        /* Sidebar Hover and Active */
+        .sidebar a:hover,
+        .sidebar a.active {
+            background-color: #0d6efd;
+            color: white;
+        }
+
+        /* Right Content Area */
+        .content-area {
+            background-color: white;
+            min-height: 85vh;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        /* Iframe */
+        iframe {
+            width: 100%;
+            height: 75vh;
+            border: none;
+            background-color: white;
+        }
+
+    </style>
+
 </head>
 
 <body>
 
-<div class="container mt-5">
+<!-- Top Navigation Bar -->
+<nav class="navbar navbar-dark bg-primary px-4">
 
-    <h1 class="text-center text-primary mb-4">
-        HTML Forms Navigation
-    </h1>
+    <a class="navbar-brand fw-bold" href="index.html">
+        Forms Management System
+    </a>
 
-    <div class="list-group">
+    <span class="text-white">
+        Admin Dashboard
+    </span>
 
-        <a href="contact.html" class="list-group-item list-group-item-action">
-            Contact Form
-        </a>
+</nav>
 
-        <a href="student.html" class="list-group-item list-group-item-action">
-            Student Form
-        </a>
 
-        <a href="employee.html" class="list-group-item list-group-item-action">
-            Employee Form
-        </a>
+<div class="container-fluid mt-3">
 
-        <a href="jobApplication.html" class="list-group-item list-group-item-action">
-            Job Application Form
-        </a>
+    <div class="row">
 
-        <a href="hotelBooking.html" class="list-group-item list-group-item-action">
-            Hotel Booking Form
-        </a>
+        <!-- LEFT SIDEBAR -->
+        <div class="col-md-3 col-lg-2">
 
-        <a href="shopping.html" class="list-group-item list-group-item-action">
-            Shopping Form
-        </a>
+            <div class="sidebar">
 
-        <a href="hospitalAppointment.html" class="list-group-item list-group-item-action">
-            Hospital Appointment Form
-        </a>
+                <h5>Forms Menu</h5>
 
-        <a href="eventRegistration.html" class="list-group-item list-group-item-action">
-            Event Registration Form
-        </a>
+                <!-- Contact Form -->
+                <a href="#" class="active"
+                   onclick="loadForm('contact.html', this); return false;">
+                    Contact Form
+                </a>
 
-        <a href="courseEnrollment.html" class="list-group-item list-group-item-action">
-            Course Enrollment Form
-        </a>
+                <!-- Student Form -->
+                <a href="#"
+                   onclick="loadForm('student.html', this); return false;">
+                    Student Form
+                </a>
 
-        <a href="travelBooking.html" class="list-group-item list-group-item-action">
-            Travel Booking Form
-        </a>
+                <!-- Employee Form -->
+                <a href="#"
+                   onclick="loadForm('employee.html', this); return false;">
+                    Employee Form
+                </a>
+
+                <!-- Job Application -->
+                <a href="#"
+                   onclick="loadForm('jobApplication.html', this); return false;">
+                    Job Application
+                </a>
+
+                <!-- Hotel Booking -->
+                <a href="#"
+                   onclick="loadForm('hotelBooking.html', this); return false;">
+                    Hotel Booking
+                </a>
+
+                <!-- Shopping Form -->
+                <a href="#"
+                   onclick="loadForm('shopping.html', this); return false;">
+                    Shopping Form
+                </a>
+
+                <!-- Hospital Appointment -->
+                <a href="#"
+                   onclick="loadForm('hospitalAppointment.html', this); return false;">
+                    Hospital Appointment
+                </a>
+
+                <!-- Event Registration -->
+                <a href="#"
+                   onclick="loadForm('eventRegistration.html', this); return false;">
+                    Event Registration
+                </a>
+
+                <!-- Course Enrollment -->
+                <a href="#"
+                   onclick="loadForm('courseEnrollment.html', this); return false;">
+                    Course Enrollment
+                </a>
+
+                <!-- Travel Booking -->
+                <a href="#"
+                   onclick="loadForm('travelBooking.html', this); return false;">
+                    Travel Booking
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT CONTENT AREA -->
+        <div class="col-md-9 col-lg-10">
+
+            <div class="content-area shadow-sm">
+
+                <h4 class="mb-3 text-primary">
+                    Form Details
+                </h4>
+
+                <!-- Selected Form Loads Here -->
+                <iframe id="formFrame" src="contact.html">
+                </iframe>
+
+            </div>
+
+        </div>
 
     </div>
 
 </div>
+
+
+<!-- JavaScript -->
+<script>
+
+    function loadForm(page, selectedLink) {
+
+        // Load selected HTML page inside iframe
+        document.getElementById("formFrame").src = page;
+
+        // Get all sidebar links
+        let links = document.querySelectorAll(".sidebar a");
+
+        // Remove active class from all links
+        links.forEach(function(link) {
+            link.classList.remove("active");
+        });
+
+        // Highlight selected link
+        selectedLink.classList.add("active");
+
+    }
+
+</script>
 
 </body>
 </html>

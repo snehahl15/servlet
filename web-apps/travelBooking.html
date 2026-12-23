@@ -1,89 +1,277 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Travel Booking Form</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
 </head>
+
 <body class="bg-light">
 
 <div class="container mt-5 mb-5">
-    <div class="card shadow p-4">
-        <h2 class="text-center mb-4">Travel Booking Form</h2>
 
-        <form action="travelBooking" method="post">
+    <div class="card shadow">
 
-            <label class="form-label">Traveler Name</label>
-            <input type="text" name="travelerName" class="form-control mb-3" required>
+        <!-- Form Header -->
+        <div class="card-header bg-success text-white text-center">
+            <h2>Travel Booking Form</h2>
+        </div>
 
-            <label class="form-label">Email</label>
-            <input type="email" name="email" class="form-control mb-3" required>
+        <div class="card-body">
 
-            <label class="form-label">Mobile Number</label>
-            <input type="tel" name="mobile" class="form-control mb-3">
+            <form action="travelBooking"
+                  method="post"
+                  enctype="multipart/form-data">
 
-            <label class="form-label">Alternate Mobile</label>
-            <input type="tel" name="alternateMobile" class="form-control mb-3">
+                <!-- Traveler Details -->
+                <h5 class="text-success mb-3">Traveler Details</h5>
 
-            <label class="form-label">Date of Birth</label>
-            <input type="date" name="dateOfBirth" class="form-control mb-3">
+                <!-- Traveler Name -->
+                <div class="mb-3">
+                    <label class="form-label">Traveler Name</label>
+                    <input type="text"
+                           class="form-control"
+                           name="travelerName"
+                           placeholder="Enter traveler name"
+                           minlength="3"
+                           required>
+                </div>
 
-            <label class="form-label">Gender</label>
-            <select name="gender" class="form-select mb-3">
-                <option>Female</option>
-                <option>Male</option>
-                <option>Other</option>
-            </select>
+                <!-- Email -->
+                <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <input type="email"
+                           class="form-control"
+                           name="email"
+                           placeholder="Enter email address"
+                           required>
+                </div>
 
-            <label class="form-label">Departure City</label>
-            <input type="text" name="departureCity" class="form-control mb-3">
+                <!-- Mobile -->
+                <div class="mb-3">
+                    <label class="form-label">Mobile Number</label>
+                    <input type="tel"
+                           class="form-control"
+                           name="mobile"
+                           placeholder="Enter mobile number"
+                           pattern="[0-9]{10}"
+                           required>
+                </div>
 
-            <label class="form-label">Destination City</label>
-            <input type="text" name="destinationCity" class="form-control mb-3">
+                <!-- Alternate Mobile -->
+                <div class="mb-3">
+                    <label class="form-label">Alternate Mobile Number</label>
+                    <input type="tel"
+                           class="form-control"
+                           name="alternateMobile"
+                           placeholder="Enter alternate mobile number"
+                           pattern="[0-9]{10}">
+                </div>
 
-            <label class="form-label">Travel Date</label>
-            <input type="date" name="travelDate" class="form-control mb-3">
+                <!-- Date of Birth -->
+                <div class="mb-3">
+                    <label class="form-label">Date of Birth</label>
+                    <input type="date"
+                           class="form-control"
+                           name="dateOfBirth"
+                           required>
+                </div>
 
-            <label class="form-label">Return Date</label>
-            <input type="date" name="returnDate" class="form-control mb-3">
+                <!-- Gender -->
+                <div class="mb-3">
+                    <label class="form-label">Gender</label>
 
-            <label class="form-label">Travel Mode</label>
-            <select name="travelMode" class="form-select mb-3">
-                <option>Flight</option>
-                <option>Train</option>
-                <option>Bus</option>
-                <option>Car</option>
-            </select>
+                    <select class="form-select"
+                            name="gender"
+                            required>
 
-            <label class="form-label">Number of Travelers</label>
-            <input type="number" name="numberOfTravelers" class="form-control mb-3">
+                        <option value="">Select Gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
 
-            <label class="form-label">Class Type</label>
-            <select name="classType" class="form-select mb-3">
-                <option>Economy</option>
-                <option>Business</option>
-                <option>Sleeper</option>
-                <option>AC</option>
-            </select>
+                    </select>
+                </div>
 
-            <label class="form-label">Accommodation Required</label>
-            <select name="accommodationRequired" class="form-select mb-3">
-                <option>Yes</option>
-                <option>No</option>
-            </select>
+                <hr>
 
-            <label class="form-label">Special Requirements</label>
-            <textarea name="specialRequirements" class="form-control mb-3"></textarea>
+                <!-- Journey Details -->
+                <h5 class="text-success mb-3">Journey Details</h5>
 
-            <label class="form-label">Comments</label>
-            <textarea name="comments" class="form-control mb-3"
-                      placeholder="Enter your travel preferences"></textarea>
+                <!-- Departure City -->
+                <div class="mb-3">
+                    <label class="form-label">Departure City</label>
+                    <input type="text"
+                           class="form-control"
+                           name="departureCity"
+                           placeholder="Enter departure city"
+                           required>
+                </div>
 
-            <button type="submit" class="btn btn-primary w-100">
-                Submit Booking
-            </button>
+                <!-- Destination City -->
+                <div class="mb-3">
+                    <label class="form-label">Destination City</label>
+                    <input type="text"
+                           class="form-control"
+                           name="destinationCity"
+                           placeholder="Enter destination city"
+                           required>
+                </div>
 
-        </form>
+                <!-- Travel Date -->
+                <div class="mb-3">
+                    <label class="form-label">Travel Date</label>
+                    <input type="date"
+                           class="form-control"
+                           name="travelDate"
+                           required>
+                </div>
+
+                <!-- Return Date -->
+                <div class="mb-3">
+                    <label class="form-label">Return Date</label>
+                    <input type="date"
+                           class="form-control"
+                           name="returnDate">
+                </div>
+
+                <!-- Travel Mode -->
+                <div class="mb-3">
+                    <label class="form-label">Travel Mode</label>
+
+                    <select class="form-select"
+                            name="travelMode"
+                            required>
+
+                        <option value="">Select Travel Mode</option>
+                        <option value="Flight">Flight</option>
+                        <option value="Train">Train</option>
+                        <option value="Bus">Bus</option>
+                        <option value="Car">Car</option>
+
+                    </select>
+                </div>
+
+                <!-- Number of Travelers -->
+                <div class="mb-3">
+                    <label class="form-label">Number of Travelers</label>
+                    <input type="number"
+                           class="form-control"
+                           name="numberOfTravelers"
+                           min="1"
+                           placeholder="Enter number of travelers"
+                           required>
+                </div>
+
+                <!-- Class Type -->
+                <div class="mb-3">
+                    <label class="form-label">Class Type</label>
+
+                    <select class="form-select"
+                            name="classType"
+                            required>
+
+                        <option value="">Select Class Type</option>
+                        <option value="Economy">Economy</option>
+                        <option value="Business">Business</option>
+                        <option value="First Class">First Class</option>
+                        <option value="Sleeper">Sleeper</option>
+                        <option value="AC">AC</option>
+
+                    </select>
+                </div>
+
+                <hr>
+
+                <!-- Accommodation Details -->
+                <h5 class="text-success mb-3">Accommodation Details</h5>
+
+                <!-- Accommodation Required -->
+                <div class="mb-3">
+                    <label class="form-label">Accommodation Required?</label>
+
+                    <select class="form-select"
+                            name="accommodationRequired"
+                            required>
+
+                        <option value="">Select Option</option>
+                        <option value="Yes">Yes</option>
+                        <option value="No">No</option>
+
+                    </select>
+                </div>
+
+                <!-- Special Requirements -->
+                <div class="mb-3">
+                    <label class="form-label">Special Requirements</label>
+
+                    <textarea class="form-control"
+                              name="specialRequirements"
+                              rows="3"
+                              placeholder="Enter special requirements"></textarea>
+                </div>
+
+                <hr>
+
+                <!-- Document Upload -->
+                <h5 class="text-success mb-3">Traveler Document</h5>
+
+                <div class="mb-3">
+                    <label class="form-label">Upload Traveler ID Proof</label>
+
+                    <input type="file"
+                           class="form-control"
+                           name="travelerDocument"
+                           accept=".pdf,.jpg,.jpeg,.png,.docx,.txt">
+
+                    <small class="text-muted">
+                        Allowed formats: PDF, JPG, JPEG, PNG, DOCX, TXT.
+                        Maximum size: 5 MB.
+                    </small>
+                </div>
+
+                <!-- Comments -->
+                <div class="mb-3">
+                    <label class="form-label">Comments</label>
+
+                    <textarea class="form-control"
+                              name="comments"
+                              rows="3"
+                              placeholder="Enter your comments"></textarea>
+                </div>
+
+                <hr>
+
+                <!-- Buttons -->
+                <div class="text-center">
+
+                    <button type="submit"
+                            class="btn btn-success">
+                        Submit Booking
+                    </button>
+
+                    <button type="reset"
+                            class="btn btn-secondary">
+                        Reset
+                    </button>
+
+                    <a href="FormsDashboard.html"
+                       class="btn btn-primary">
+                        Back to Dashboard
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
     </div>
 </div>
 

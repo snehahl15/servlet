@@ -1,140 +1,317 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Course Enrollment Form</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
 </head>
-<body>
 
-<div class="container mt-5">
-    <h2 class="text-center mb-4">Course Enrollment Form</h2>
+<body class="bg-light">
 
-    <form action="courseEnrollment" method="post">
+<div class="container mt-5 mb-5">
 
-        <div class="mb-3">
-            <label class="form-label">Student Name</label>
-            <input type="text" class="form-control" name="studentName">
+    <div class="card shadow">
+
+        <!-- Header -->
+        <div class="card-header bg-primary text-white text-center">
+            <h2>Course Enrollment Form</h2>
         </div>
 
-        <div class="mb-3">
-            <label class="form-label">Email</label>
-            <input type="email" class="form-control" name="email">
+        <div class="card-body">
+
+            <form action="courseEnrollment"
+                  method="post"
+                  enctype="multipart/form-data">
+
+                <!-- Student Details -->
+                <h5 class="text-primary mb-3">Student Details</h5>
+
+                <!-- Student Name -->
+                <div class="mb-3">
+                    <label class="form-label">Student Name</label>
+                    <input type="text"
+                           class="form-control"
+                           name="studentName"
+                           placeholder="Enter student name"
+                           minlength="3"
+                           required>
+                </div>
+
+                <!-- Email -->
+                <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <input type="email"
+                           class="form-control"
+                           name="email"
+                           placeholder="Enter email address"
+                           required>
+                </div>
+
+                <!-- Mobile -->
+                <div class="mb-3">
+                    <label class="form-label">Mobile Number</label>
+                    <input type="tel"
+                           class="form-control"
+                           name="mobile"
+                           placeholder="Enter mobile number"
+                           pattern="[0-9]{10}"
+                           required>
+                </div>
+
+                <!-- Date of Birth -->
+                <div class="mb-3">
+                    <label class="form-label">Date of Birth</label>
+                    <input type="date"
+                           class="form-control"
+                           name="dob"
+                           required>
+                </div>
+
+                <!-- Gender -->
+                <div class="mb-3">
+                    <label class="form-label">Gender</label>
+
+                    <select class="form-select"
+                            name="gender"
+                            required>
+
+                        <option value="">Select Gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+
+                    </select>
+                </div>
+
+                <hr>
+
+                <!-- Education Details -->
+                <h5 class="text-primary mb-3">Education Details</h5>
+
+                <!-- Qualification -->
+                <div class="mb-3">
+                    <label class="form-label">Qualification</label>
+
+                    <select class="form-select"
+                            name="qualification"
+                            required>
+
+                        <option value="">Select Qualification</option>
+                        <option value="SSLC">SSLC</option>
+                        <option value="PUC">PUC</option>
+                        <option value="Diploma">Diploma</option>
+                        <option value="B.E">B.E</option>
+                        <option value="B.Tech">B.Tech</option>
+                        <option value="BCA">BCA</option>
+                        <option value="MCA">MCA</option>
+                        <option value="M.Tech">M.Tech</option>
+                        <option value="Other">Other</option>
+
+                    </select>
+                </div>
+
+                <!-- College Name -->
+                <div class="mb-3">
+                    <label class="form-label">College Name</label>
+                    <input type="text"
+                           class="form-control"
+                           name="collegeName"
+                           placeholder="Enter college name"
+                           required>
+                </div>
+
+                <hr>
+
+                <!-- Course Details -->
+                <h5 class="text-primary mb-3">Course Details</h5>
+
+                <!-- Course Name -->
+                <div class="mb-3">
+                    <label class="form-label">Course Name</label>
+
+                    <select class="form-select"
+                            name="courseName"
+                            required>
+
+                        <option value="">Select Course</option>
+                        <option value="Java Full Stack">Java Full Stack</option>
+                        <option value="Python Full Stack">Python Full Stack</option>
+                        <option value="Web Development">Web Development</option>
+                        <option value="Java Programming">Java Programming</option>
+                        <option value="SQL">SQL</option>
+                        <option value="React Development">React Development</option>
+                        <option value="Data Structures">Data Structures</option>
+                        <option value="Other">Other</option>
+
+                    </select>
+                </div>
+
+                <!-- Course Duration -->
+                <div class="mb-3">
+                    <label class="form-label">Course Duration</label>
+
+                    <select class="form-select"
+                            name="courseDuration"
+                            required>
+
+                        <option value="">Select Duration</option>
+                        <option value="1 Month">1 Month</option>
+                        <option value="3 Months">3 Months</option>
+                        <option value="6 Months">6 Months</option>
+                        <option value="1 Year">1 Year</option>
+
+                    </select>
+                </div>
+
+                <!-- Learning Mode -->
+                <div class="mb-3">
+                    <label class="form-label">Learning Mode</label>
+
+                    <select class="form-select"
+                            name="learningMode"
+                            required>
+
+                        <option value="">Select Learning Mode</option>
+                        <option value="Online">Online</option>
+                        <option value="Offline">Offline</option>
+                        <option value="Hybrid">Hybrid</option>
+
+                    </select>
+                </div>
+
+                <!-- Preferred Batch -->
+                <div class="mb-3">
+                    <label class="form-label">Preferred Batch</label>
+
+                    <select class="form-select"
+                            name="preferredBatch"
+                            required>
+
+                        <option value="">Select Batch</option>
+                        <option value="Morning">Morning</option>
+                        <option value="Afternoon">Afternoon</option>
+                        <option value="Evening">Evening</option>
+                        <option value="Weekend">Weekend</option>
+
+                    </select>
+                </div>
+
+                <!-- Enrollment Date -->
+                <div class="mb-3">
+                    <label class="form-label">Enrollment Date</label>
+                    <input type="date"
+                           class="form-control"
+                           name="enrollmentDate"
+                           required>
+                </div>
+
+                <!-- City -->
+                <div class="mb-3">
+                    <label class="form-label">City</label>
+                    <input type="text"
+                           class="form-control"
+                           name="city"
+                           placeholder="Enter city"
+                           required>
+                </div>
+
+                <hr>
+
+                <!-- Payment Details -->
+                <h5 class="text-primary mb-3">Payment Details</h5>
+
+                <!-- Payment Method -->
+                <div class="mb-3">
+                    <label class="form-label">Payment Method</label>
+
+                    <select class="form-select"
+                            name="paymentMethod"
+                            required>
+
+                        <option value="">Select Payment Method</option>
+                        <option value="UPI">UPI</option>
+                        <option value="Cash">Cash</option>
+                        <option value="Debit Card">Debit Card</option>
+                        <option value="Credit Card">Credit Card</option>
+                        <option value="Net Banking">Net Banking</option>
+
+                    </select>
+                </div>
+
+                <!-- Programming Knowledge -->
+                <div class="mb-3">
+                    <label class="form-label">Programming Knowledge</label>
+
+                    <select class="form-select"
+                            name="programmingKnowledge"
+                            required>
+
+                        <option value="">Select Knowledge Level</option>
+                        <option value="Beginner">Beginner</option>
+                        <option value="Intermediate">Intermediate</option>
+                        <option value="Advanced">Advanced</option>
+                        <option value="No Knowledge">No Knowledge</option>
+
+                    </select>
+                </div>
+
+                <!-- Student Document Upload -->
+                <div class="mb-3">
+                    <label class="form-label">Upload Student Document</label>
+
+                    <input type="file"
+                           class="form-control"
+                           name="studentDocument"
+                           accept=".pdf,.jpg,.jpeg,.png,.docx,.txt">
+
+                    <small class="text-muted">
+                        Allowed formats: PDF, JPG, JPEG, PNG, DOCX, TXT.
+                        Maximum size: 5 MB.
+                    </small>
+                </div>
+
+                <!-- Comments -->
+                <div class="mb-3">
+                    <label class="form-label">Comments</label>
+                    <textarea class="form-control"
+                              name="comments"
+                              rows="3"
+                              placeholder="Enter your comments"></textarea>
+                </div>
+
+                <hr>
+
+                <!-- Buttons -->
+                <div class="text-center">
+
+                    <button type="submit"
+                            class="btn btn-success">
+                        Submit Enrollment
+                    </button>
+
+                    <button type="reset"
+                            class="btn btn-secondary">
+                        Reset
+                    </button>
+
+                    <a href="FormsDashboard.html"
+                       class="btn btn-primary">
+                        Back to Dashboard
+                    </a>
+
+                </div>
+
+            </form>
+
         </div>
-
-        <div class="mb-3">
-            <label class="form-label">Mobile Number</label>
-            <input type="tel" class="form-control" name="mobile">
-        </div>
-
-        <div class="mb-3">
-            <label class="form-label">Date of Birth</label>
-            <input type="date" class="form-control" name="dob">
-        </div>
-
-        <div class="mb-3">
-            <label class="form-label">Gender</label>
-            <select class="form-select" name="gender">
-                <option value="">Select Gender</option>
-                <option value="Male">Male</option>
-                <option value="Female">Female</option>
-                <option value="Other">Other</option>
-            </select>
-        </div>
-
-        <div class="mb-3">
-            <label class="form-label">Qualification</label>
-            <input type="text" class="form-control" name="qualification">
-        </div>
-
-        <div class="mb-3">
-            <label class="form-label">College Name</label>
-            <input type="text" class="form-control" name="collegeName">
-        </div>
-
-        <div class="mb-3">
-            <label class="form-label">Course Name</label>
-            <select class="form-select" name="courseName">
-                <option value="">Select Course</option>
-                <option value="Java Full Stack">Java Full Stack</option>
-                <option value="Python">Python</option>
-                <option value="Web Development">Web Development</option>
-                <option value="Data Science">Data Science</option>
-                <option value="SQL">SQL</option>
-            </select>
-        </div>
-
-        <div class="mb-3">
-            <label class="form-label">Course Duration</label>
-            <select class="form-select" name="courseDuration">
-                <option value="">Select Duration</option>
-                <option value="3 Months">3 Months</option>
-                <option value="6 Months">6 Months</option>
-                <option value="1 Year">1 Year</option>
-            </select>
-        </div>
-
-        <div class="mb-3">
-            <label class="form-label">Mode of Learning</label>
-            <select class="form-select" name="learningMode">
-                <option value="">Select Mode</option>
-                <option value="Online">Online</option>
-                <option value="Offline">Offline</option>
-                <option value="Hybrid">Hybrid</option>
-            </select>
-        </div>
-
-        <div class="mb-3">
-            <label class="form-label">Preferred Batch</label>
-            <select class="form-select" name="preferredBatch">
-                <option value="">Select Batch</option>
-                <option value="Morning">Morning</option>
-                <option value="Afternoon">Afternoon</option>
-                <option value="Evening">Evening</option>
-            </select>
-        </div>
-
-        <div class="mb-3">
-            <label class="form-label">Enrollment Date</label>
-            <input type="date" class="form-control" name="enrollmentDate">
-        </div>
-
-        <div class="mb-3">
-            <label class="form-label">City</label>
-            <input type="text" class="form-control" name="city">
-        </div>
-
-        <div class="mb-3">
-            <label class="form-label">Payment Method</label>
-            <select class="form-select" name="paymentMethod">
-                <option value="">Select Payment Method</option>
-                <option value="UPI">UPI</option>
-                <option value="Cash">Cash</option>
-                <option value="Card">Card</option>
-                <option value="Net Banking">Net Banking</option>
-            </select>
-        </div>
-
-        <div class="mb-3">
-            <label class="form-label">Previous Programming Knowledge</label>
-            <select class="form-select" name="programmingKnowledge">
-                <option value="">Select Option</option>
-                <option value="Beginner">Beginner</option>
-                <option value="Intermediate">Intermediate</option>
-                <option value="Advanced">Advanced</option>
-            </select>
-        </div>
-
-        <div class="mb-3">
-            <label class="form-label">Comments</label>
-            <textarea class="form-control" name="comments"
-                      placeholder="Share your learning goals or additional information here."></textarea>
-        </div>
-
-        <button type="submit" class="btn btn-primary">Enroll Now</button>
-        <button type="reset" class="btn btn-secondary">Reset</button>
-
-    </form>
+    </div>
 </div>
 
 </body>
